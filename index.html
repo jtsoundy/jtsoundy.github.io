@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Jared Soundy</title>
+<meta name="description" content="Jared Soundy is an assistant professor of computer science at Dakota State University. Research, publications, teaching, experience and course pages, including CSC 720: Theory of Computation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171e27);--ink:light-dark(#20272d,#ece8e0);--soft:light-dark(#4f5a62,#b7bfc6);--link:light-dark(#8a3a1c,#f3b28a);--line:light-dark(#cdbfb6,#46515d);--rose:light-dark(#f0d9cd,#2b2f3b);--sea:light-dark(#1c4a54,#0f3039);--blank:light-dark(#fff1b8,#4a3f14);--bus:#f5b51a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:28px}h3{font-size:21px}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid #2f7fd1;outline-offset:3px}
+h1:focus,tr:focus,h2:focus{outline:0}td p{margin-bottom:.6em}ol{margin:0 0 1.2em;padding-left:1.4em}li{margin:.45em 0;max-width:66ch}.sub{margin:.2em 0 0;color:var(--soft);font-size:16px}#prepare summary{cursor:pointer;padding:10px 0}#prepare summary h2{display:inline;font-size:24px}#prepare details{border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}#prepare details[open]{padding-bottom:18px}#prepare h3{margin-top:1em}#prepare{margin-bottom:44px}.room summary{cursor:pointer;padding:10px 0;font-weight:600}.room h3{font-size:19px;margin:1.1em 0 .4em}.room blockquote{margin:0 0 .8em;padding:10px 16px;background:var(--rose);border-radius:5px;white-space:pre-line;max-width:62ch}
+.in{max-width:1160px;margin:auto;padding-inline:max(20px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:5px;border:2px solid currentColor;background:none;color:inherit;font:600 18px/1.2 "Source Sans 3",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.go{background:var(--bus);border-color:var(--bus);color:#1d1a10}.btn.go:hover{background:#ffc83f}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:10px;z-index:9}
+.jobs dt{font-size:19px;line-height:1.35}.jobs dd{margin-bottom:1.6em;max-width:66ch}.jobs dd p{margin:.3em 0 .5em}.when{display:block;font-weight:400;font-size:16px;color:var(--soft)}.pubs{list-style:none;padding:0}.pubs li{margin:0 0 1.1em}.band h2:not(:first-child){margin-top:1.4em}.band ul:not([id]):not(.pubs){padding-left:1.2em}
+/* opening */
+#open{min-height:100%;display:grid;align-items:center;position:relative;background:#c9a395}
+#open>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+#open>div{position:relative;margin:24px max(20px,4vw);width:min(430px,38vw);background:var(--bg);padding:32px;border-radius:6px;box-shadow:0 14px 40px #0005}
+#open .btn{width:100%;margin-top:4px}#open small{display:block;font-size:15px;color:var(--soft);margin:6px 0 20px}#open small:last-child{margin-bottom:0}
+/* 3D */
+#three{position:fixed;inset:0;background:#4b5358;color:#fff;z-index:5}
+#three iframe{border:0;width:100%;height:100%;display:block}
+#wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;background:#26323b}
+#wait h2{outline:0}
+/* plain */
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;padding-block:12px}
+header b{font:600 22px "Zilla Slab",Georgia,serif;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}
+header a,header button{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:0}
+header a:hover,header button:hover{text-decoration:underline}
+nav a[aria-current]{box-shadow:inset 0 -3px var(--bus);font-weight:600}
+.pic{display:block;width:100%;height:clamp(210px,40vw,460px);object-fit:cover;object-position:50% 62%}
+.band{padding-block:clamp(32px,5vw,60px)}.rose{background:var(--rose)}
+.sea{background:var(--sea);color:#f3f6f4}.sea a{color:#ffd98a}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px clamp(32px,6vw,84px)}
+dl{margin:0}dl+h2{margin-top:32px}dt{font-weight:600}dd{margin:0 0 14px;overflow-wrap:anywhere}
+.course{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,4vw,52px);align-items:center}
+.course img,.side img{width:100%;display:block;border-radius:5px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:13px 18px 13px 0;border-bottom:1px solid var(--line)}thead th{border-bottom:2px solid var(--ink)}
+.plain .pic,.plain .course img,.plain .side img{display:none}.plain .course{grid-template-columns:minmax(0,1fr)}
+footer{padding-block:24px;font-size:15px;color:var(--soft)}footer p{max-width:none;margin:0}
+#note{background:var(--blank);padding:10px 0}#note p{margin:0}
+@media(max-width:760px){nav{order:3;width:100%;gap:0 14px;font-size:15.5px}#open{align-items:start;align-content:start;grid-template-rows:minmax(250px,42vh) auto;background:var(--bg)}#open>img{position:static;height:100%;object-position:66% 60%}#open>div{width:auto;margin:0;box-shadow:none;border-radius:0;padding:24px 20px}
+.two,.course{grid-template-columns:minmax(0,1fr)}
+td:empty{display:none}thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}th,td{display:block;border:0;padding:3px 0}td::before{content:attr(data-l) ": ";font-weight:600}}
+</style><link rel="stylesheet" href="board.css"></head><body>
+<a class="skip" href="#home">Skip to the plain version</a>
+
+<section id="open"><img data-pic="open" alt="A yellow school bus standing on its nose above the clouds, a telescope sticking out of its top, beside a wooden desk of old tape machines.">
+<div><h1 tabindex="-1">Jared Soundy</h1>
+<p>Assistant Professor of computer science at Dakota State University</p>
+<a class="btn go" href="#explore">Explore in 3D</a><small>Look around the ledge. You can switch to the plain version at any time.</small>
+<a class="btn" href="#home">Read the plain version</a><small>The same information as ordinary web pages. Quick on any device.</small></div></section>
+
+<section id="three" hidden aria-label="3D version"><div id="wait"><h2 tabindex="-1">Loading the 3D version</h2><p id="slow">This usually takes a few seconds.</p><a class="btn go" href="#home">Read the plain version instead</a></div></section>
+
+<div id="site" hidden>
+<header><div class="in"><b>Jared Soundy</b><nav aria-label="Main"><a href="#home">Home</a><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="#experience">Experience</a><a href="#explore">3D version</a></nav><button id="pics" aria-pressed="false">Hide pictures</button></div></header>
+<div id="note" hidden role="status"><p class="in">The 3D version could not start on this device. Everything is here too.</p></div>
+<main>
+
+<article id="p-home">
+<img class="pic" data-pic="desk" alt="A wooden desk on a mountain ledge with a tape machine, a stack of labelled tapes and a ring of braided wire, above clouds and sea.">
+<div class="band"><div class="in two"><div>
+<h1 tabindex="-1">Hello, I’m Jared Soundy</h1>
+<p>I’m an assistant professor in The Beacom College of Computer &amp; Cyber Sciences at Dakota State University. I’m on the AI faculty and teach AI and software engineering.</p>
+<p>My research is in computational game theory, satisfiability (SAT) and computational complexity. I work on algorithms for hard problems, and on showing when a problem is hard.</p>
+<p>I founded <a href="#experience">COMPASS</a>, a program where Dakota State students build real software for companies and nonprofits.</p>
+<p>I’ve done some work as a software developer, and during my Ph.D. I interned at NASA’s Jet Propulsion Laboratory and General Motors’ R&amp;D department.</p>
+</div><dl>
+<dt>Email</dt><dd><a href="mailto:Jared.T.Soundy@dsu.edu">Jared.T.Soundy@dsu.edu</a></dd>
+<dt>Elsewhere</dt><dd><a href="https://scholar.google.com/citations?user=2PlxsXYAAAAJ&amp;hl=en">Google Scholar</a><br><a href="https://dsu.edu/directory/soundy-jared.html">Dakota State profile</a></dd>
+</dl></div></div>
+<div class="band rose"><div class="in two"><div>
+<h2>Research</h2>
+<p>Computational game theory, SAT and combinatorial structures, symbolic execution and software testing. The research page has current projects, publications and grants.</p><p><a class="btn" href="#research">See my research</a></p></div>
+<div><h2>Education</h2><p>Ph.D. in Computer Science, University of Nebraska-Lincoln, 2024</p><p>B.A. in Computer Science, Augustana University, 2012, with minors in mathematics and biology</p></div>
+</div></div>
+<div class="band"><div class="in course"><div><h2>CSC 720: Theory of Computation</h2>
+<p>A graduate course for spring 2027. The course page has a map of the topics, a week-by-week guide and the link to D2L.</p><p><a class="btn" href="#csc-720">Go to CSC 720</a></p></div>
+<img data-pic="tape" alt="A tape labelled 720, Theory of Computation, under a desk lamp."></div></div>
+<div class="band sea"><div class="in two"><div><h2>How this site was made</h2>
+<p>I directed the design and Claude, an AI model from Anthropic, wrote the code. The 3D scene is built from shapes and surfaces described in code and drawn live in your browser with three.js. The pictures on these pages are stills from it, chosen to match your time of day.</p></div>
+<div><p><a class="btn" href="#explore">See the 3D version</a></p></div></div></div>
+</article>
+
+<article id="p-research" hidden>
+<div class="band"><div class="in"><h1 tabindex="-1">Research</h1>
+<p>Most of my work asks what can be computed efficiently: finding stable outcomes in games and solving logic problems.</p>
+<h2>Current projects</h2>
+<h3>SAT and combinatorial structures</h3>
+<p>With Dr. Justin Schroeder (Mathematics), I study 3-CNF formulas generated from partial Steiner triple systems. These families of formulas have distinctive satisfiability and counting properties. This work with graduate students was presented at the 2026 Pragmatics of SAT Workshop.</p>
+<h3>Computational game theory</h3>
+<p>I develop algorithms and complexity results for pure and strong Nash equilibria in aggregate games, using techniques related to constraint satisfaction.</p>
+</div></div>
+<div class="band rose"><div class="in"><h2>Publications</h2>
+<p>Also on <a href="https://scholar.google.com/citations?user=2PlxsXYAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+<h3>Conference papers</h3><ul class="pubs"><li><b><a href="https://openreview.net/forum?id=M1CiVSxJje">Pure and Strong Nash Equilibrium Computation in Compactly Representable Aggregate Games</a></b><br>Jared Soundy, Mohammad T. Irfan and Hau Chan<br><i>41st Conference on Uncertainty in Artificial Intelligence (UAI), 2025</i></li><li><b>Pure Nash Equilibrium and Strong Nash Equilibrium Computation in Additive Aggregate Games (extended abstract)</b><br>Jared Soundy, Mohammad T. Irfan and Hau Chan<br><i>24th International Conference on Autonomous Agents and Multiagent Systems (AAMAS), 2025</i></li><li><b><a href="https://openreview.net/forum?id=9Sw5gGPzQ1">Equilibrium Computation in Multidimensional Congestion Games: CSP and Learning Dynamics Approaches</a></b><br>Mohammad T. Irfan, Hau Chan and Jared Soundy<br><i>40th Conference on Uncertainty in Artificial Intelligence (UAI), 2024</i></li><li><b>Computing Nash Equilibria in Multidimensional Congestion Games (extended abstract)</b><br>Mohammad T. Irfan, Hau Chan and Jared Soundy<br><i>23rd International Conference on Autonomous Agents and Multiagent Systems (AAMAS), 2024</i></li><li><b><a href="https://digitalcommons.unl.edu/cseconfwork/332/">Game-theoretic Analysis of Effort Allocation of Contributors to Public Projects</a></b><br>Jared Soundy, Chenhao Wang, Clay Stevens and Hau Chan<br><i>30th International Joint Conference on Artificial Intelligence (IJCAI), 2021</i></li><li><b><a href="https://doi.org/10.1109/ICSE-NIER52604.2021.00016">Exploring the Efficiency of Self-Organizing Software Teams with Game Theory</a></b><br>Clay Stevens, Jared Soundy and Hau Chan<br><i>43rd International Conference on Software Engineering: New Ideas and Emerging Results (ICSE-NIER), 2021, pp. 36–40</i></li></ul>
+<h3>Journal article</h3><ul class="pubs"><li><b><a href="https://doi.org/10.1007/s10648-023-09813-6">Graduate Student Award Winners in Educational Psychology: What Made Them Successful?</a></b><br>Kenneth A. Kiewra, Saima Hasnin, Jared Soundy, Priya Karimuddanahalli Premkumar and Chris Labenz<br><i>Educational Psychology Review 35(3), article 90, 2023</i></li></ul>
+<h3>Workshop presentation</h3><ul class="pubs"><li><b><a href="https://program.floc26.org/PoS-2026-07-19#talk:1445">Exploring 3-CNF Formulas Generated From Partial Steiner Triple Systems</a></b><br>Wyatt Olson, Jared Soundy and Justin Schroeder<br><i>Pragmatics of SAT Workshop, Federated Logic Conference (FLoC), Lisbon, July 2026</i></li></ul>
+<h3>Dissertation</h3><ul class="pubs"><li><b><a href="https://digitalcommons.unl.edu/dissunl/148/">Aggregate Games: Computations and Applications</a></b><br>Jared Soundy<br><i>Ph.D. dissertation, University of Nebraska-Lincoln, 2024</i></li></ul>
+</div></div>
+<div class="band"><div class="in two"><div><h2>Grants</h2><dl class="jobs">
+<dt>Ludus Labs: Research at the Intersection of Artificial Intelligence and Combinatorics<span class="when">Faculty Research Initiative, 2025–2026, $5,000</span></dt><dd>Co-PI with Dr. Justin Schroeder.</dd>
+<dt>Modeling Routing-Efficiency vs Privacy Trade-Off in Delay/Disruption Tolerant Networking<span class="when">NASA Nebraska Space Grant, 2017–2018, $2,000</span></dt><dd></dd></dl></div>
+<div><h2>Working with students</h2><p>I mentor graduate and undergraduate researchers in AI and computer science, including honors research.</p><p>Students I mentor have received two grants:</p>
+<ul><li>Exploring the Properties of 3-SAT Problems Generated from Steiner Triple System Configurations. Graduate Research Initiative, 2025–2026, $500.</li><li>Can abstract interpretation be used to find larger than trivial bugs in free open-source software. Student Research Initiative, 2025–2026, $1,000.</li></ul></div></div></div>
+</article>
+
+<article id="p-teaching" hidden><div class="band"><div class="in">
+<h1 tabindex="-1">Teaching</h1><div id="courses"></div></div></div>
+<div class="band rose"><div class="in two"><div><h2>Taught at Dakota State</h2><p>Since 2024:</p><ul><li>Mathematics of AI, graduate</li><li>Software Engineering, undergraduate</li><li>Software Engineering Management, graduate</li><li>Professional Applications and Ethics of AI, graduate</li></ul></div>
+<div><h2>Teaching assistant at Nebraska</h2><p>From 2016 to 2024, all undergraduate:</p><ul><li>Data Structures &amp; Algorithms</li><li>Programming Language Concepts</li><li>Introduction to Discrete Structures</li></ul></div></div></div></article>
+
+<article id="p-experience" hidden>
+<div class="band"><div class="in"><h1 tabindex="-1">Experience</h1>
+<h2>Academic positions</h2><dl class="jobs">
+<dt>Assistant Professor, Dakota State University<span class="when">2024 to present</span></dt><dd>The Beacom College of Computer &amp; Cyber Sciences.</dd>
+<dt>Graduate Research and Teaching Assistant, University of Nebraska-Lincoln<span class="when">2016 to 2024</span></dt><dd>School of Computing. My research covered algorithms and hardness results for several classes of games, including how self-interested people share effort on joint projects. I also interviewed award-winning graduate students for a study of what made them productive.</dd></dl>
+<h2>Work with industry and nonprofits</h2><dl class="jobs">
+<dt>Founder and Faculty Lead, COMPASS, Dakota State University<span class="when">2024 to present</span></dt><dd><p>COMPASS stands for Collaborative Opportunities in Modeling, Projects, AI, Systems &amp; Solutions. It brings together software engineering students and organizations that need software built.</p>
+<p><b>Students</b> learn by doing the real thing. They build software that gets deployed and used.</p>
+<p><b>Companies and nonprofits</b> get software developed by students, and a chance to work with those students up close.</p>
+<p>I work with each partner to shape a project that meets their needs and the course’s goals, then mentor the student teams. COMPASS is now expanding to a second college at Dakota State. <a href="https://dsu.edu/academics/colleges/beacom-college/compass.html">See the COMPASS page at Dakota State</a>.</p><p>Projects have included:</p><ul>
+<li>A software tool that uses a large language model, projected to save its users 500 to 750 hours a year.</li>
+<li>An AI deepfake project. The student team presented its findings at the U.S. Capitol.</li>
+<li>An interactive light wall for a sensory room, built for Valiant Living, a nonprofit that supports people with developmental disabilities. <a href="https://dsu.edu/news/2026/07/valiant-living-2026.html">Read the Dakota State news story</a>.</li></ul></dd>
+<dt>Faculty Mentor, AI Sweden Industrial Immersion Program<span class="when">Summers, 2024 to 2026</span></dt><dd>I mentored mixed teams of Dakota State and Swedish graduate students on AI projects sponsored by industry.</dd></dl>
+<h2>Industry and internships</h2><dl class="jobs">
+<dt>Research Intern, General Motors Research &amp; Development<span class="when">Summers 2018, 2020 and 2021</span></dt><dd></dd>
+<dt>Protocol Development Intern, NASA Jet Propulsion Laboratory<span class="when">Summer 2017</span></dt><dd>I worked with a research team on a cognitive-networking testbed for delay- and disruption-tolerant networking protocols.</dd>
+<dt>Product Analyst, Midland National Life Insurance Company<span class="when">2013 to 2016</span></dt><dd>I developed and maintained internal actuarial software and automated workflows.</dd></dl></div></div>
+<div class="band rose"><div class="in"><div><h2>Education</h2><p>Ph.D. in Computer Science, University of Nebraska-Lincoln, 2024. Focus: computational game theory.</p><p>B.A. in Computer Science, Augustana University, Sioux Falls, 2012. Minors: mathematics and biology.</p></div></div></div>
+</article>
+
+<article id="p-csc-720" hidden>
+<div class="band rose"><div class="in course"><div><h1 tabindex="-1">CSC 720: Theory of Computation</h1>
+<p>Formal models of computation. Recursive function theory, computable functions, decidable and enumerable sets, unsolvable programs, correctness of programs, undecidability and incompleteness and complexity of computation.</p>
+<p>For more details, see the course shell in D2L.</p><p><a class="btn go" href="https://d2l.sdbor.edu/">Open D2L</a></p><p><a class="btn" id="again" href="#in-720-drive">Go into the 3D building</a></p></div>
+<img data-pic="tape" alt="A tape labelled 720, Theory of Computation, under a desk lamp."></div></div>
+<section class="band" id="board" aria-labelledby="b-title"><div class="in"><h2 id="b-title">Course map</h2>
+<p>What we cover each week, and what builds on what. Move the slider to see a week. Choose a topic to see everything it builds on.</p>
+<div id="b-when" role="group" aria-label="Choose a week"><output id="b-now" for="b-week"></output><button type="button" class="b-btn" id="b-prev" aria-label="Previous week">‹</button><div id="b-slide"><input type="range" id="b-week" min="1" max="16" value="1" step="1" aria-label="Week"><div id="b-ticks" aria-hidden="true"></div></div><button type="button" class="b-btn" id="b-next" aria-label="Next week">›</button><button type="button" class="b-btn" id="b-all" aria-pressed="false">All weeks</button><button type="button" id="b-jump"></button></div>
+<ul id="b-areas" aria-label="Areas, by the first digit of the topic number"></ul>
+<div id="b-main"><div id="b-map" role="group" aria-label="Topic map. Choose a topic to see what it builds on."></div><div id="b-side"><div id="b-key" role="region" aria-label="Descriptions" tabindex="0"></div></div></div>
+<details id="b-words"><summary>Read the map as text</summary></details></div></section>
+<div class="band"><div class="in two"><div>
+<div id="prepare"></div>
+<h2>Week by week</h2>
+<table><thead><tr><th>Week</th><th>Topics</th></tr></thead><tbody id="weeks"></tbody></table>
+</div><div class="side"><h2>On D2L</h2><p>Lectures, quizzes, assignments and anything you hand in.</p>
+<h2>Questions</h2><p><a href="mailto:Jared.T.Soundy@dsu.edu">Jared.T.Soundy@dsu.edu</a></p></div></div></div>
+</article>
+
+<article id="p-credits" hidden><div class="band"><div class="in"><h1 tabindex="-1">Credits</h1>
+<h2>Built with Claude</h2>
+<p>Much of this site was built with <a href="https://claude.ai/">Claude</a>, an AI model from Anthropic. I directed the design. Claude wrote the code for these pages, the 3D ledge and the CSC 720 building, and helped with the writing.</p>
+<h2>Sound</h2>
+<p>The fire in the CSC 720 building is from <a href="https://commons.wikimedia.org/wiki/File:Campfire_sound_ambience.ogg">“Campfire sound ambience”</a> by Glaneur de sons, used under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. It has been shortened, looped and evened out.</p>
+<h2>Photos</h2>
+<p>George MacDonald, 1892. Photograph by Elliott &amp; Fry, published by Maclure, Macdonald &amp; Co. National Portrait Gallery, London (NPG x13194). From <a href="https://commons.wikimedia.org/wiki/File:George_MacDonald_1892.jpg">Wikimedia Commons</a>, which lists it as public domain.</p>
+<p>Alan Turing at Princeton University, 1936. Photographer unknown. From <a href="https://commons.wikimedia.org/wiki/File:Alan_Turing_(1912-1954)_in_1936_at_Princeton_University.jpg">Wikimedia Commons</a>, which lists it as public domain in the United States.</p>
+<h2>Software</h2>
+<p>The 3D scenes are drawn with <a href="https://threejs.org/">three.js</a>.</p>
+</div></div></article>
+</main>
+<footer><p class="in">Jared Soundy, Dakota State University. <a href="#credits">Credits</a></p></footer>
+</div>
+
+<script src="course-720.js"></script>
+<script>// A list that still holds stand-in links (example.com, from the rooms’ filler.js) stays off the plain pages. It shows up by itself once the week has real links.
+for(const x of Object.values(COURSE720.rooms))if(JSON.stringify(x.list||0).includes("//example.com/"))delete x.list;
+</script>
+<script src="board-data.js"></script>
+<script src="board.js"></script>
+<script src="ledge/paper.js"></script>
+<script>{
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
+// COURSES: set show:true when a course is ready. Hidden ones never reach the page.
+const courses=[
+ {name:'CSC 720: Theory of Computation',page:'#csc-720',pic:'tape',alt:'A tape labelled 720, Theory of Computation, under a desk lamp.',text:'Formal models of computation. Recursive function theory, computable functions, decidable and enumerable sets, unsolvable programs, correctness of programs, undecidability and incompleteness and complexity of computation. Spring 2027.',show:true},
+ {name:'Next course',page:'',text:'',show:false}
+];
+// WEEKS: the words come from course-720.js, which tools/bring-720.mjs makes from the course graph and the 3D rooms. A week with a list of links shows it above the table.
+const C=COURSE720;
+const wk=w=>'w-'+w,ext=(t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+$('prepare').innerHTML=Object.entries(C.rooms).filter(([,r])=>r.list).map(([n,{list:l}])=>`<details id="list-${n}"><summary><h2>${l.title}</h2></summary><p>${l.intro.map(x=>typeof x==='string'?x:ext(...x)).join('')}</p>${l.parts.map(([t,a])=>`<h3>${t}</h3><ol>${a.map(([k,name,u,rest,sub])=>`<li>${k} ${ext(name,u)}${rest}${sub?`<p class="sub">${sub}</p>`:''}</li>`).join('')}</ol>`).join('')}<p>${l.end}</p></details>`).join('');
+$('courses').innerHTML=courses.filter(c=>c.show).map(c=>`<div class="course"><div><h2>${c.name}</h2><p>${c.text}</p><p><a class="btn" href="${c.page}">Go to the course page</a></p></div>${c.pic?`<img data-pic="${c.pic}" alt="${c.alt}">`:''}</div>`).join('');
+// what a 3D room looks like, what it is about, and the notes in it
+const room=(n,r)=>r?.desc?`<details class="room" id="room-${n}"><summary>In the room: ${r.title.replace(/^(The|Inside)/,x=>x.toLowerCase())}</summary><p>${r.desc}</p>${r.why?`<h3>What’s this about?</h3><p>${r.why}</p>`:''}${(r.looks||[]).map(l=>`<h3>${l.title}</h3><p>${l.desc}</p>${l.text?`<blockquote>${l.text}</blockquote>`:''}${l.why?`<p>${l.why}</p>`:''}`).join('')}</details>`:'';
+$('weeks').innerHTML=C.weeks.map(({week:n,texts})=>{const r=C.rooms[n],b=C.breaks.find(b=>b.after===n);
+ return `<tr id="${wk(n)}" tabindex="-1"><th scope="row">Week ${n}</th><td data-l="Topics">${texts.map(([t,x])=>`<p>${t?`<b>${t}.</b> `:''}${x}</p>`).join('')}${r?`<p>${r.list?`<a href="#list-${n}">${r.list.title.replace(/^[^:]*: /,'').replace(/^./,c=>c.toUpperCase())}</a><br>`:''}<a href="#in-720-${r.id}">${r.title}, in 3D</a></p>${room(n,r)}`:''}</td></tr>`+(b?`<tr id="w-break" tabindex="-1"><th scope="row">${b.name}</th><td data-l="Break"><p>${b.text}</p>${C.rooms.break?`<p>${C.rooms.break.list?`<a href="#list-break">Optional extras</a><br>`:''}<a href="#in-720-${C.rooms.break.id}">${C.rooms.break.title}, in 3D</a></p>${room('break',C.rooms.break)}`:''}</td></tr>`:'')}).join('');
+// from a place in the building to the week it belongs to
+const weekOf=p=>(p.match(/^week-(\d+)$/)||[])[1]||Object.keys(C.rooms).find(n=>C.rooms[n].id===p||p.startsWith(C.rooms[n].id+'-'))||(p==='spring-break'?'break':'');
+// PICTURES: replace the files in img/ to change them. Same hours as the ledge.
+const h=new Date().getHours(),time=h>=5&&h<9?'morning':h>=9&&h<17?'day':h>=17&&h<20?'evening':'night';
+all('[data-pic]').forEach(i=>i.src=i.dataset.pic==='tape'?`img/tape${time==='night'?'-night':''}.jpg`:`img/${i.dataset.pic}-${time}.jpg`);
+const pics=v=>{$('site').classList.toggle('plain',v);$('pics').textContent=v?'Show pictures':'Hide pictures';$('pics').setAttribute('aria-pressed',v);try{localStorage.plain=v?1:''}catch{}};
+$('pics').onclick=()=>pics(!$('site').classList.contains('plain'));try{if(localStorage.plain)pics(true)}catch{}
+let frame,timer,first=true;
+function stop(){clearTimeout(timer);frame?.remove();frame=null}
+function start(place){stop();$('wait').hidden=false;$('slow').textContent='This usually takes a few seconds.';
+ timer=setTimeout(()=>$('slow').textContent='This is taking longer than usual. It may still load, or you can read the plain version now.',8000);
+ frame=document.createElement('iframe');frame.src=place?'ledge/720.html#'+place:'ledge/index.html';frame.title=place?'The CSC 720 building, in 3D':'The ledge, in 3D';frame.allow='autoplay';$('three').prepend(frame)}
+addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow)return;const m=e.data?.ledge;
+ if(m==='ready'){clearTimeout(timer);$('wait').hidden=true;frame.focus()}
+ if(/^(leave|fail)(-720)?$/.test(m)){$('note').hidden=!m.startsWith('fail');const p=String(e.data.place||'').replace(/[^a-z0-9-]/g,'');if(m.endsWith('-720')){if(p){$('again').href='#in-720-'+p;$('again').textContent='Go back to where you were in 3D'}location.hash=weekOf(p)?'week-'+weekOf(p):'csc-720'}else location.hash='home'}});
+function show(){const v=location.hash.slice(1),row=/^(week|list)-(\d+|break)$/.test(v)&&($(v.replace('week-','w-'))||$(v.replace('list-','w-'))),wkn=(v.match(/^(?:week|list)-(\d+|break)$/)||[])[1],into=(v.match(/^in-720-([a-z0-9-]+)$/)||[])[1],page=row?'csc-720':['home','research','teaching','experience','csc-720','credits'].includes(v)?v:'',three=v==='explore'||!!into;
+ if(wkn)board720.go(wkn);
+ $('open').hidden=!!page||three;$('three').hidden=!three;$('site').hidden=!page;
+ if(three){$('note').hidden=true;start(into)}else stop();
+ for(const p of ['home','research','teaching','experience','csc-720','credits'])$('p-'+p).hidden=p!==page;
+ all('nav a').forEach(a=>a.hash==='#'+page?a.setAttribute('aria-current','page'):a.hash==='#teaching'&&page==='csc-720'?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ scrollTo(0,0);if(row){if(row.matches('details')){row.open=true;row.firstElementChild.focus({preventScroll:true})}else{row.tabIndex=-1;row.focus({preventScroll:true})};row.scrollIntoView();first=false;return}
+ if(!first)(three?$('wait').querySelector('h2'):page?$('p-'+page).querySelector('h1'):$('open').querySelector('h1')).focus({preventScroll:true});first=false}
+addEventListener('hashchange',show);show();
+}</script></body></html>
