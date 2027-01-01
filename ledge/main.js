@@ -529,7 +529,7 @@ function buildRig(M) {
       write(82, 96, 50, 'Gödel'); line([[82, 106], [176, 103]]);
       write(100, 160, 46, 'G ', 'iff', ' ', 'not', 'Prov(', 'ql', 'G', 'qr', ')'); write(100, 218, 42, 'T consistent ', 'then', ' T ', 'nprov', ' G'); write(100, 270, 42, 'and T ', 'nprov', ' Con(T)');
       write(82, 344, 50, 'Toda'); line([[82, 354], [160, 351]]);
-      write(100, 416, 54, 'PH ', 'sub', ' P', '^#P');
+      const e = write(100, 416, 54, 'PH ', 'sub', ' P', '^#P'); k.save(); k.translate(e + 34, 414); k.rotate(-.06); write(0, -20, 42, 'game'); write(0, 20, 42, 'theory ?'); k.restore();
       // the levels of the hierarchy, stacked
       const lv = (n, y) => { write(150, y, 32, 'Σ', '_' + n); write(262, y, 32, 'Π', '_' + n); }; write(216, 638, 32, 'P'); lv(1, 582); lv(2, 520); for (const [a, b] of [[[212, 618], [184, 592]], [[236, 618], [260, 592]]]) line([a, b], 1.8);
       line([[166, 556], [166, 528]], 1.8); line([[278, 556], [278, 528]], 1.8); line([[184, 560], [256, 526]], 1.8); line([[256, 560], [184, 526]], 1.8); for (const y of [486, 474, 462]) { line([[222, y], [223, y + 1]], 3.4); }
@@ -597,6 +597,8 @@ function tellLevel() { $('gfx').options[0].textContent = gfx === 'auto' && ready
 function chooseLevel(v) { gfx = LEVELS[v] ? v : 'auto'; $('gfx').value = gfx; if (ready) { if (gfx === 'auto') autoLevel(); else setLevel(gfx); } else level = gfx === 'auto' ? 'high' : gfx; gov.fresh(); tellLevel(); }
 // the 720 house inside the ring asks for the choice here, and says when it was changed there
 let later = null; window.__graphics = v => { if (v === undefined) return gfx; if (v !== 'auto' && !LEVELS[v]) return gfx; store.set('graphics', v); later = v; return v; };
+// and what Auto found out here, so that it needn't find out again there
+window.__level = () => (ready ? level : null);
 $('gfx').value = gfx; $('gfx').onchange = e => { store.set('graphics', e.target.value); chooseLevel(e.target.value); };
 
 function setTime(name) {
@@ -617,7 +619,7 @@ function describe() {
   if (view === -1) return say('Half a bus, on a rock no bus could reach.', `To the left, half a yellow school bus stands on its nose on a spire of rock, lettered Malacandra County Schools, number 42, ${W.litBase ? 'with one lit window and a lamp over its door' : 'all its windows dark'}. From the edge beside you, a rope bridge with wooden planks hangs over the fog and runs to the bus door. Mountains rise behind.`);
   if (view === 1) return say('A beach, and open ocean.', 'To the right, far below, a beach curves away and waves roll in from an open ocean.');
   if (view === 2) return say('George MacDonald, and an old book.', 'At the far end of the desk are a framed photograph of George MacDonald, an old man with a long white beard, and an old green book, Phantastes. You can read the book free at Project Gutenberg.');
-  if (view === 3) return say('Somebody’s working notes.', 'A lined yellow notepad with notes in pencil. First, Gödel: G if and only if not provable G; if T is consistent then T does not prove G; and T does not prove Con of T. Below that, Toda: P H is contained in P to the sharp P. At the bottom is a sketch of the polynomial hierarchy: P, then Sigma 1 and Pi 1, then Sigma 2 and Pi 2, then dots going up.');
+  if (view === 3) return say('Somebody’s working notes.', 'A lined yellow notepad with notes in pencil. First, Gödel: G if and only if not provable G; if T is consistent then T does not prove G; and T does not prove Con of T. Below that, Toda: P H is contained in P to the sharp P, and next to it, game theory, with a question mark. At the bottom is a sketch of the polynomial hierarchy: P, then Sigma 1 and Pi 1, then Sigma 2 and Pi 2, then dots going up.');
   if (state === 'open') return say('The ring holds another place.', 'The ring holds another place: a small brick building on a wet street at night. A green door, one lamp.');
   say('A tape waits on the desk.', `You stand on a high rock ledge above fog and sea. ${TIMEWORD[tod]} In front of you is a machine wired together from junk, with a ring of twisted wire standing to its right. A cable runs left from it, over two bare poles that rise out of the fog, to half a yellow bus standing on its nose on a spire of rock, a huge telescope poking out of the cut end. A videotape on the desk is labelled 720, Theory of Computation. A marker lies in front of the battery, and by the switch is a notepad with pencil notes. A blue button labelled eject sits in front of the VCR, wired to it. The VCR counter reads ${visits}.`);
 }
@@ -671,11 +673,13 @@ function eject() {
 function home() { R.shadowMap.needsUpdate = true; state = 'idle'; if (view === 0) yawTo = pitchTo = 0; spin = 0; setSag(1); W.portal.material.uniforms.k.value = 0; W.tape.visible = true; W.tape.position.copy(W.home.p); W.tape.quaternion.copy(W.home.q); setFlap(); buttons(); }
 
 /* ---------- through the portal: a dim haze, never white ---------- */
+// fetch the house's page ahead of time, so that stepping through never waits for the network
+function fetchHouse() { if (navigator.connection?.saveData) return; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = '720.html'; document.head.append(l); }
 function step() {
   state = 'going'; buttons(); say('You step into the ring. Everything dims to haze.'); view = 0; zoomTo = 1; leanTo = 0; yawTo = -.52; pitchTo = 0; tween(1, t => { dolly = ease(t); }); $('haze').classList.add('on'); snd.to('motor', 0, .3); snd.to('pad', 0, .8); snd.to('world', 0, .5);
   setTimeout(() => {
-    const w = $('inside'), f = document.createElement('iframe'); f.title = '720 Theory of Computation, building sketch'; f.allow = 'autoplay'; f.src = '720.html#gate'; w.hidden = false; w.prepend(f); running = false; $('back').focus();
-    f.onload = () => { try { f.contentWindow.__up = true; const st = f.contentDocument.createElement('style'); st.textContent = '#leave{position:relative;top:-4px;left:166px}@media(max-width:760px){#leave{top:50px;left:-4px}}'; f.contentDocument.head.append(st); const q = i => f.contentDocument.getElementById(i), is = i => q(i).getAttribute('aria-pressed') === 'true'; if (is('sound') !== snd.on) q('sound').click(); if (is('motion') !== motion) q('motion').click(); f.contentDocument.addEventListener('click', e => { if (/^Leave 3D/.test(e.target.closest?.('button')?.textContent || '')) { e.preventDefault(); e.stopPropagation(); back(); } }, true); } catch { /* the Back button still works */ } setTimeout(() => w.classList.add('on'), 700); };
+    const w = $('inside'), f = document.createElement('iframe'); f.title = 'The CSC 720 building'; f.allow = 'autoplay'; f.src = '720.html#gate'; w.hidden = false; w.prepend(f); running = false; $('back').focus();
+    f.onload = () => { try { f.contentWindow.__up = true; const st = f.contentDocument.createElement('style'); st.textContent = '#leave{position:relative;top:-4px;left:166px}@media(max-width:760px){#leave{top:50px;left:-4px}}'; f.contentDocument.head.append(st); const q = i => f.contentDocument.getElementById(i), is = i => q(i).getAttribute('aria-pressed') === 'true'; if (is('sound') !== snd.on) q('sound').click(); if (is('motion') !== motion) q('motion').click(); f.contentDocument.addEventListener('click', e => { if (/^Leave 3D/.test(e.target.closest?.('button')?.textContent || '')) { e.preventDefault(); e.stopPropagation(); back(); } }, true); } catch { /* the Back button still works */ } w.classList.add('on'); }; // it opens on a sign of its own in the same colour as the haze, with a bar that shows how far it is
   }, motion ? 950 : 50);
 }
 addEventListener('message', e => { if (e.data?.ledge === 'away' && e.source === $('inside').querySelector('iframe')?.contentWindow) $('back').hidden = e.data.on; }); // the house has gone to spring break, which has a way back of its own
@@ -821,7 +825,7 @@ let entering = false;
 $('enter').onclick = async () => {
   if (entering && !ready) return; entering = true; // a second click while it is still being built
   snd.start(); snd.ctx?.resume(); $('start').hidden = true; $('world').hidden = false; setMotion(); setSound();
-  try { if (!ready) { await Promise.race([Promise.all([document.fonts.load('40px Marker'), document.fonts.load('40px Pencil', 'Gödel ΣΠ')]), new Promise(r => setTimeout(r, 1500))]); build(); visits = (+store.get('visits') || 0) + (holiday ? 0 : 1); if (!holiday) store.set('visits', visits); drawCount(visits); setTime(holiday ? 'holiday' : clockTime()); wireInput(); buildPost(); ready = true; if (gfx === 'auto') autoLevel(); else setLevel(level); tellLevel(); } }
+  try { if (!ready) { await Promise.race([Promise.all([document.fonts.load('40px Marker'), document.fonts.load('40px Pencil', 'Gödel ΣΠ')]), new Promise(r => setTimeout(r, 1500))]); build(); visits = (+store.get('visits') || 0) + (holiday ? 0 : 1); if (!holiday) store.set('visits', visits); drawCount(visits); setTime(holiday ? 'holiday' : clockTime()); wireInput(); buildPost(); ready = true; if (gfx === 'auto') autoLevel(); else setLevel(level); tellLevel(); if (!holiday) setTimeout(fetchHouse, 3000); } }
   catch (err) { console.error(err); $('world').hidden = true; entering = false; $('start').hidden = false; $('fail').hidden = false; if (holiday) { document.documentElement.classList.remove('brk'); $('dark').classList.remove('on'); if (parent !== window) parent.postMessage({ ledge: 'break-fail' }, '*'); } return; }
   if (holiday) { hgo('stand', true); size(); start(); requestAnimationFrame(() => requestAnimationFrame(() => { $('dark').classList.remove('on'); if (parent !== window) parent.postMessage({ ledge: 'break-ready' }, '*'); })); return; }
   start(); look(0); $('acts').querySelector('button')?.focus();
